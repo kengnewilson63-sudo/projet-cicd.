@@ -1,0 +1,21 @@
+
+name: CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Verifier les fichiers
+        run: |
+          test -f index.html
+          test -f style.css
+          echo "Verification reussie !"
